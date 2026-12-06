@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Akram Okasha · AI Engineer</title>
+<meta name="description" content="AI Engineer focused on LLMs, RAG and machine learning. Projects in churn prediction, customer support chatbots, demand forecasting and multi-agent systems.">
+<meta property="og:title" content="Mohamed Akram Okasha · AI Engineer">
+<meta property="og:description" content="LLMs, RAG and machine learning projects with code and live demos.">
+<meta property="og:image" content="assets/churn-dashboard.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f766e'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='white'>MA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f8f6; --surface:#ffffff; --surface-2:#eef1ee; --text:#14201d; --muted:#5b6865;
+  --line:#dde3df; --accent:#0f766e; --accent-soft:#d8efeb; --accent-text:#0b5c56;
+  --shadow:0 1px 2px rgba(16,32,28,.05),0 8px 24px rgba(16,32,28,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1312; --surface:#141c1a; --surface-2:#1b2522; --text:#e6eeeb; --muted:#97a6a2;
+    --line:#26322f; --accent:#2dd4bf; --accent-soft:#12312d; --accent-text:#5eead4;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1312; --surface:#141c1a; --surface-2:#1b2522; --text:#e6eeeb; --muted:#97a6a2;
+  --line:#26322f; --accent:#2dd4bf; --accent-soft:#12312d; --accent-text:#5eead4;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font-weight:700;text-decoration:none;letter-spacing:-.01em}
+.navlinks{display:flex;gap:22px;align-items:center}
+.navlinks a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:500}
+.navlinks a:hover{color:var(--text)}
+.theme-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;width:34px;height:34px;cursor:pointer;display:grid;place-items:center}
+
+/* hero */
+.hero{padding:88px 0 64px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent-text);background:var(--accent-soft);padding:5px 12px;border-radius:999px;font-weight:500}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.05;letter-spacing:-.035em;margin:20px 0 18px;font-weight:700}
+h1 span{color:var(--accent)}
+.lede{font-size:clamp(17px,2.1vw,20px);color:var(--muted);max-width:680px;margin:0 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--surface);transition:transform .15s,border-color .15s}
+.btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#06201c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#06201c}}
+.btn svg{width:17px;height:17px}
+
+/* sections */
+section{padding:56px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+h2{font-size:28px;letter-spacing:-.025em;margin:0}
+.sec-head p{margin:0;color:var(--muted);font-size:15px}
+
+/* featured projects */
+.project{display:grid;grid-template-columns:1.05fr 1fr;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:24px}
+.project:nth-of-type(even) .media{order:2}
+.media{background:var(--surface-2);min-height:280px;position:relative;border-right:1px solid var(--line)}
+.project:nth-of-type(even) .media{border-right:0;border-left:1px solid var(--line)}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left}
+.media.contain img{object-fit:contain;padding:18px;background:#fff}
+.body{padding:28px 30px;display:flex;flex-direction:column;gap:14px}
+.tag{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-text)}
+h3{font-size:22px;letter-spacing:-.02em;margin:0;line-height:1.25}
+.body p{margin:0;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metric{background:var(--surface-2);border-radius:10px;padding:10px 12px}
+.metric b{display:block;font-size:19px;letter-spacing:-.02em;color:var(--text)}
+.metric span{font-size:12.5px;color:var(--muted);line-height:1.35;display:block}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack span{font-size:12.5px;padding:3px 9px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.links .btn{padding:8px 14px;font-size:14px}
+
+/* chatbot pipeline visual */
+.pipeline{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:28px}
+.step{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+.step .n{flex:none;width:24px;height:24px;border-radius:6px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;font-size:12px;font-weight:700}
+.step small{display:block;color:var(--muted);font-size:12px}
+.step.alt{border-style:dashed}
+.arrow{height:10px;margin-left:25px;border-left:2px solid var(--line)}
+
+/* more projects */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.skill h4{margin:0 0 10px;font-size:14px;color:var(--muted);font-weight:600}
+
+/* timeline */
+.tl{display:grid;gap:14px}
+.tl-item{display:grid;grid-template-columns:160px 1fr;gap:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.tl-item .when{color:var(--muted);font-size:14px}
+.tl-item h3{font-size:17px}
+.tl-item p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+
+/* contact */
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:40px;text-align:center}
+.contact h2{margin-bottom:10px}
+.contact p{color:var(--muted);margin:0 auto 24px;max-width:520px}
+.contact .btns{justify-content:center}
+footer{padding:32px 0 48px;color:var(--muted);font-size:13px;text-align:center}
+
+@media (max-width:860px){
+  .project{grid-template-columns:1fr}
+  .project .media,.project:nth-of-type(even) .media{order:0;border:0;border-bottom:1px solid var(--line);min-height:230px}
+  .project .media.chat{min-height:0}
+  .media.chat .pipeline{position:static;padding:20px}
+  .grid{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .navlinks a:not(.keep){display:none}
+  .hero{padding:56px 0 40px}
+  .body{padding:22px 20px}
+  .metrics{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .metric{padding:8px 9px}
+  .metric b{font-size:16px}
+  .tl-item{grid-template-columns:1fr;gap:4px}
+  .contact{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Mohamed Akram</a>
+    <div class="navlinks">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a class="keep" href="#contact">Contact</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Open to AI / ML Engineer roles</span>
+    <h1>Mohamed Akram Okasha<br><span>AI Engineer</span></h1>
+    <p class="lede">I build LLM applications, RAG pipelines and machine learning systems end to end, from data and models to APIs, dashboards and deployment. Computer Science graduate, Assiut University.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn" href="assets/Mohamed_Akram_CV.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Download CV</a>
+      <a class="btn" href="https://github.com/MohamedAkramOkasha" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/mohamed-akram75/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Featured projects</h2>
+      <p>Each one has code on GitHub and real numbers behind it.</p>
+    </div>
+
+    <article class="project">
+      <div class="media">
+        <img src="assets/churn-dashboard.png" alt="Churn dashboard showing a customer's risk gauge, SHAP drivers and recommended retention actions" loading="lazy">
+      </div>
+      <div class="body">
+        <div class="tag">Machine learning · Explainability</div>
+        <h3>Intelligent Customer Churn Prediction System</h3>
+        <p>Finds telecom customers likely to leave, explains why with SHAP, and tells the retention team who to call and what to offer. A profit-optimised cutoff replaces the usual F1 threshold.</p>
+        <div class="metrics">
+          <div class="metric"><b>$0.92M</b><span>yearly revenue at risk flagged</span></div>
+          <div class="metric"><b>31%</b><span>fewer customers contacted</span></div>
+          <div class="metric"><b>+18%</b><span>campaign profit vs F1 cutoff</span></div>
+        </div>
+        <div class="stack"><span>XGBoost</span><span>SHAP</span><span>FastAPI</span><span>Streamlit</span><span>Docker</span><span>GitHub Actions</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://intelligent-customer-churn-prediction-system.streamlit.app" target="_blank" rel="noopener">Live demo ↗</a>
+          <a class="btn" href="https://github.com/MohamedAkramOkasha/Intelligent-Customer-Churn-Prediction-System" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="media chat" aria-hidden="true">
+        <div class="pipeline">
+          <div class="step"><span class="n">1</span><div>User question<small>"Where is my refund?"</small></div></div>
+          <div class="step"><span class="n">2</span><div>Embed with all-MiniLM-L6-v2<small>normalized sentence embeddings</small></div></div>
+          <div class="step"><span class="n">3</span><div>FAISS cosine search<small>over ~27K support questions</small></div></div>
+          <div class="step alt"><span class="n">↳</span><div>Low score → polite out-of-scope reply<small>similarity threshold check</small></div></div>
+          <div class="step"><span class="n">4</span><div>Answer in the Streamlit chat UI<small>placeholders cleaned up</small></div></div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="tag">RAG · Semantic search</div>
+        <h3>Customer Support Chatbot</h3>
+        <p>A retrieval-based support chatbot for orders, refunds, payments, shipping and accounts. It declines off-topic questions instead of making up an answer, and handles short follow-ups using the previous question.</p>
+        <div class="metrics">
+          <div class="metric"><b>~27K</b><span>support questions indexed</span></div>
+          <div class="metric"><b>FAISS</b><span>cosine similarity search</span></div>
+          <div class="metric"><b>LOO</b><span>top-1 intent accuracy evaluation</span></div>
+        </div>
+        <div class="stack"><span>sentence-transformers</span><span>FAISS</span><span>Transformers</span><span>Streamlit</span><span>pandas</span></div>
+        <div class="links">
+          <a class="btn" href="https://github.com/MohamedAkramOkasha/Customer-Support-Chatbot" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="media contain">
+        <img src="assets/sales-forecast.png" alt="Chart of actual total daily sales against the XGBoost forecast" loading="lazy">
+      </div>
+      <div class="body">
+        <div class="tag">Time series · Forecasting</div>
+        <h3>Sales &amp; Demand Forecasting</h3>
+        <p>Forecasts 16 days of daily sales for 1,782 store and product-family series of an Ecuadorian grocery chain, then turns the forecasts into safety-stock levels. Built with strict no-leakage rules and backtested on three periods.</p>
+        <div class="metrics">
+          <div class="metric"><b>0.410</b><span>RMSLE with XGBoost</span></div>
+          <div class="metric"><b>21%</b><span>better than best baseline</span></div>
+          <div class="metric"><b>37–45%</b><span>less safety stock needed</span></div>
+        </div>
+        <div class="stack"><span>XGBoost</span><span>scikit-learn</span><span>statsmodels (ARIMA)</span><span>pandas</span><span>Matplotlib</span></div>
+        <div class="links">
+          <a class="btn" href="https://github.com/MohamedAkramOkasha/sales-demand-forecasting" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="more" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head"><h2>More projects</h2></div>
+    <div class="grid">
+      <div class="card">
+        <div class="tag">Graduation project · Team</div>
+        <h3>EGY-Sentinel-AML</h3>
+        <p>Multi-agent anti-money laundering system on the PaySim dataset. I owned the Case Builder Agent, which turns assembled evidence into structured Suspicious Activity Reports with JSON schemas and few-shot prompting.</p>
+        <div class="stack"><span>LangGraph</span><span>Groq · Llama 3.3 70B</span><span>ChromaDB</span></div>
+      </div>
+      <div class="card">
+        <div class="tag">RAG · LLM app</div>
+        <h3>RAG Medical Chatbot</h3>
+        <p>Answers medical questions grounded in retrieved documents, with sources in every response. Retrieval with LangChain and ChromaDB, generation with Gemini, served through Flask and Docker.</p>
+        <div class="stack"><span>LangChain</span><span>ChromaDB</span><span>Gemini API</span><span>Flask</span><span>Docker</span></div>
+        <div class="links"><a class="btn" href="https://github.com/MohamedAkramOkasha/complete-medical-chatbot-with-LLMs-LangChain-Pinecone-Flask-AWS" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><h2>Skills</h2></div>
+    <div class="skills">
+      <div class="skill"><h4>Generative AI &amp; LLMs</h4><div class="stack"><span>RAG pipelines</span><span>LangChain</span><span>LangGraph</span><span>Multi-agent workflows</span><span>Prompt engineering</span><span>LoRA / QLoRA</span><span>Hugging Face</span><span>Groq API</span><span>Gemini API</span></div></div>
+      <div class="skill"><h4>Machine learning</h4><div class="stack"><span>scikit-learn</span><span>XGBoost</span><span>SHAP</span><span>TensorFlow / Keras</span><span>Time-series forecasting</span><span>Computer vision (CNNs, MTCNN, FaceNet)</span></div></div>
+      <div class="skill"><h4>Retrieval &amp; data</h4><div class="stack"><span>ChromaDB</span><span>FAISS</span><span>sentence-transformers</span><span>NumPy</span><span>pandas</span><span>Matplotlib</span><span>Seaborn</span><span>MySQL</span></div></div>
+      <div class="skill"><h4>Engineering &amp; deployment</h4><div class="stack"><span>Python</span><span>C++</span><span>Java</span><span>FastAPI</span><span>Flask</span><span>Streamlit</span><span>Docker</span><span>Git &amp; GitHub</span><span>pytest</span><span>GitHub Actions</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><h2>Experience &amp; education</h2></div>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="when mono">2025 – 2026</div>
+        <div><h3>Generative AI Trainee · Digital Egypt Pioneers Initiative (DEPI)</h3>
+        <p>Training on generative AI and LLM-based systems, building AI solutions for real-world use cases with a team and mentors.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="when mono">2022 – 2026</div>
+        <div><h3>B.Sc. Computer Science · Assiut University</h3>
+        <p>Foundations in data structures, algorithms, C++, Java and Python.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Let's talk</h2>
+      <p>I'm looking for AI / ML Engineer roles. Based in Giza, Egypt, and open to remote work.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:mohamedakramokasha073@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/mohamed-akram75/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/MohamedAkramOkasha" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="assets/Mohamed_Akram_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="yr">2026</span> Mohamed Akram Okasha</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeBtn');
+  try{ var saved=localStorage.getItem('theme'); if(saved) root.setAttribute('data-theme',saved); }catch(e){}
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{ localStorage.setItem('theme',next); }catch(e){}
+  });
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
